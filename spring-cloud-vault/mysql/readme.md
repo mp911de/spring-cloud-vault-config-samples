@@ -1,11 +1,10 @@
 Spring Cloud Vault Config MySQL Integration
 ===========================================
 
-This example uses Spring Cloud Vault Config
-usage with the MySQL integration.
+This example uses Spring Cloud Vault Config with the MySQL integration.
 
-Vault will obtain Username/Password for you so you'll be able to
-use a generated login.
+Vault obtains username/password for you so your application can use the
+managed credentials.
 
 ## Running the Example
 
