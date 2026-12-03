@@ -22,6 +22,7 @@
 		<module>customize</module>
 		<module>mysql</module>
 		<module>pki</module>
+		<module>client-certificate</module>
 		<module>repositories</module>
 	</modules>
 
