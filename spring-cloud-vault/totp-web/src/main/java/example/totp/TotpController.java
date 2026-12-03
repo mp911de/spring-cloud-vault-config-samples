@@ -20,28 +20,10 @@ import java.util.Collections;
 import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.RequiredArgsConstructor;
-import lombok.Value;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.codec.binary.Hex;
 import org.apache.commons.codec.digest.DigestUtils;
-
-import org.springframework.http.MediaType;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.vault.core.VaultOperations;
-import org.springframework.vault.support.VaultResponse;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.ResponseBody;
-
-import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.RequiredArgsConstructor;
-import lombok.Value;
-import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.codec.binary.Hex;
-import org.apache.commons.codec.digest.DigestUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
@@ -61,7 +43,13 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Controller
 public class TotpController {
 
+	private static final Logger log = LoggerFactory.getLogger(TotpController.class);
+
 	final VaultOperations vaultOperations;
+
+	TotpController(VaultOperations vaultOperations) {
+		this.vaultOperations = vaultOperations;
+	}
 
 	@GetMapping("/")
 	String index(Model model) {
@@ -107,13 +95,10 @@ public class TotpController {
 		return (Boolean) response.getData().get("valid");
 	}
 
-	@Value
-	@RequiredArgsConstructor
-	static class TotpKeyRequest {
+	record TotpKeyRequest(@JsonProperty("account_name") String name, String issuer, boolean generate) {
 
-		@JsonProperty("account_name")
-		private final String name;
-		private final String issuer;
-		private final boolean generate = true;
+		TotpKeyRequest(String name, String issuer) {
+			this(name, issuer, true);
+		}
 	}
 }

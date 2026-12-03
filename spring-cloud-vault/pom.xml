@@ -24,6 +24,7 @@
 		<module>pki</module>
 		<module>client-certificate</module>
 		<module>repositories</module>
+		<module>totp-web</module>
 	</modules>
 
 	<properties>

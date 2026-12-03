@@ -17,9 +17,17 @@ package example.totp;
 
 import java.util.Collections;
 
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.WriterException;
+import com.google.zxing.common.BitMatrix;
+import com.google.zxing.qrcode.QRCodeWriter;
+import example.VaultContainers;
 import example.totp.TotpController.TotpKeyRequest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
+import org.testcontainers.vault.VaultContainer;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -28,15 +36,6 @@ import org.springframework.vault.support.VaultResponse;
 
 import static org.assertj.core.api.Assertions.*;
 
-import example.totp.TotpController.TotpKeyRequest;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.vault.core.VaultOperations;
-import org.springframework.vault.support.VaultResponse;
-
 /**
  * Tests showing Vault's TOTP backend usage with key generation, code generation and code
  * verification.
@@ -44,12 +43,20 @@ import org.springframework.vault.support.VaultResponse;
  * @author Mark Paluch
  */
 @SpringBootTest
+@Testcontainers
 public class TotpTests {
+
+	@Container
+	static VaultContainer<?> vaultContainer = VaultContainers.create(it -> {
+		it.withInitCommand("secrets enable totp");
+	});
 
 	private static final String keyId = TotpController.createKeyId("foo");
 
 	@Autowired
 	VaultOperations vaultOperations;
+
+	String keyUrl;
 
 	@BeforeEach
 	public void before() {
@@ -62,7 +69,16 @@ public class TotpTests {
 
 		TotpKeyRequest request = new TotpKeyRequest("foo", "Spring Vault TOTP Demo");
 
-		vaultOperations.write(String.format("totp/keys/%s", keyId), request);
+		VaultResponse key = vaultOperations.write(String.format("totp/keys/%s", keyId), request);
+		keyUrl = (String) key.getRequiredData().get("url");
+	}
+
+	@Test
+	public void shouldProvideScannableKey() throws WriterException {
+
+		assertThat(keyUrl).startsWith("otpauth://totp/");
+
+		System.out.println(toText(new QRCodeWriter().encode(keyUrl, BarcodeFormat.QR_CODE, 0, 0)));
 	}
 
 	@Test
@@ -78,5 +94,23 @@ public class TotpTests {
 				Collections.singletonMap("code", code));
 
 		assertThat(verificationResponse.getData()).containsEntry("valid", true);
+	}
+
+	/**
+	 * Renders light modules as blocks, two matrix rows per line, assuming a dark terminal
+	 * background.
+	 */
+	static String toText(BitMatrix matrix) {
+
+		StringBuilder text = new StringBuilder();
+		for (int y = 0; y < matrix.getHeight(); y += 2) {
+			for (int x = 0; x < matrix.getWidth(); x++) {
+				boolean upper = !matrix.get(x, y);
+				boolean lower = y + 1 >= matrix.getHeight() || !matrix.get(x, y + 1);
+				text.append(upper ? (lower ? '█' : '▀') : (lower ? '▄' : ' '));
+			}
+			text.append('\n');
+		}
+		return text.toString();
 	}
 }
