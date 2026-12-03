@@ -21,6 +21,7 @@
 		<module>hello-world-bootstrap</module>
 		<module>customize</module>
 		<module>mysql</module>
+		<module>mongodb</module>
 		<module>pki</module>
 		<module>client-certificate</module>
 		<module>repositories</module>
