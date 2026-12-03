@@ -17,11 +17,12 @@ package example.helloworld;
 
 import example.TestSettings;
 import example.VaultContainers;
+import example.encryption.VaultTransitOperationsIntegrationTest;
 import example.helloworld.HelloWorldTests.Config;
-import lombok.Data;
-import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.vault.VaultContainer;
@@ -43,9 +44,10 @@ import static org.assertj.core.api.Assertions.*;
  */
 @ContextConfiguration(classes = Config.class)
 @ExtendWith(SpringExtension.class)
-@Slf4j
 @Testcontainers
 public class HelloWorldTests {
+
+	static final Logger log = LoggerFactory.getLogger(HelloWorldTests.class);
 
 	@Container
 	static VaultContainer<?> vaultContainer = VaultContainers.create(it -> {
@@ -85,13 +87,27 @@ public class HelloWorldTests {
 		assertThat(data.getAnswer()).isEqualTo(mySecretData.getAnswer());
 	}
 
-	@Data
 	static class MySecretData {
 
 		String securityQuestion;
 
 		String answer;
 
+		public String getSecurityQuestion() {
+			return securityQuestion;
+		}
+
+		public void setSecurityQuestion(String securityQuestion) {
+			this.securityQuestion = securityQuestion;
+		}
+
+		public String getAnswer() {
+			return answer;
+		}
+
+		public void setAnswer(String answer) {
+			this.answer = answer;
+		}
 	}
 
 }

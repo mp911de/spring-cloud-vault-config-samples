@@ -59,8 +59,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
  * @author Mark Paluch
  */
 @Controller
-@RequiredArgsConstructor
-@Slf4j
 public class TotpController {
 
 	final VaultOperations vaultOperations;

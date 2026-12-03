@@ -16,16 +16,8 @@
 package example.cloudfoundry;
 
 import io.pivotal.spring.cloud.vault.config.java.VaultConnectorsConfig;
-import lombok.extern.slf4j.Slf4j;
-
-import org.springframework.cloud.config.java.ServiceScan;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.stereotype.Component;
-import org.springframework.vault.core.VaultOperations;
-
-import io.pivotal.spring.cloud.vault.config.java.VaultConnectorsConfig;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.springframework.cloud.config.java.ServiceScan;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
@@ -43,8 +35,9 @@ import org.springframework.vault.core.VaultOperations;
  *
  * @author Mark Paluch
  */
-@Slf4j
 public class LocalConfigCloudApplication {
+
+	static final Logger log = LoggerFactory.getLogger(LocalConfigCloudApplication.class);
 
 	public static void main(String[] args) {
 

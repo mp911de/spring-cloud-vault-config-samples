@@ -17,15 +17,13 @@ package example.helloworld;
 
 import example.TestSettings;
 import example.VaultContainers;
-import lombok.Data;
-import lombok.extern.slf4j.Slf4j;
-import org.testcontainers.shaded.org.bouncycastle.util.test.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.testcontainers.vault.VaultContainer;
 
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.vault.authentication.ClientAuthentication;
-import org.springframework.vault.authentication.TokenAuthentication;
 import org.springframework.vault.client.VaultEndpoint;
 import org.springframework.vault.config.AbstractVaultConfiguration;
 import org.springframework.vault.core.VaultTemplate;
@@ -36,8 +34,9 @@ import org.springframework.vault.support.VaultResponseSupport;
  *
  * @author Mark Paluch
  */
-@Slf4j
 public class HelloWorldApplication {
+
+	static final Logger log = LoggerFactory.getLogger(HelloWorldApplication.class);
 
 	static VaultContainer<?> vaultContainer = VaultContainers.create(it -> {
 		it.withInitCommand("secrets disable secret/");
@@ -55,9 +54,7 @@ public class HelloWorldApplication {
 
 		VaultTemplate vaultTemplate = context.getBean(VaultTemplate.class);
 
-		MySecretData mySecretData = new MySecretData();
-		mySecretData.setUsername("walter");
-		mySecretData.setPassword("white");
+		MySecretData mySecretData = new MySecretData("walter", "white");
 
 		vaultTemplate.write("secret/myapplication/user/3128", mySecretData);
 		log.info("Wrote data to Vault");
@@ -65,7 +62,7 @@ public class HelloWorldApplication {
 		VaultResponseSupport<MySecretData> response = vaultTemplate
 				.read("secret/myapplication/user/3128", MySecretData.class);
 
-		log.info("Retrieved data {} from Vault", response.getData().getUsername());
+		log.info("Retrieved data {} from Vault", response.getData().username());
 
 		context.stop();
 	}
@@ -85,12 +82,7 @@ public class HelloWorldApplication {
 
 	}
 
-	@Data
-	static class MySecretData {
-
-		String username;
-
-		String password;
+	record MySecretData(String username, String password) {
 
 	}
 

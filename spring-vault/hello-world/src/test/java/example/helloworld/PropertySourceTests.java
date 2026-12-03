@@ -17,7 +17,6 @@ package example.helloworld;
 
 import example.TestSettings;
 import example.VaultContainers;
-import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.testcontainers.junit.jupiter.Container;
@@ -43,7 +42,6 @@ import static org.assertj.core.api.Assertions.*;
  */
 @ContextConfiguration
 @ExtendWith(SpringExtension.class)
-@Slf4j
 @Testcontainers
 public class PropertySourceTests {
 

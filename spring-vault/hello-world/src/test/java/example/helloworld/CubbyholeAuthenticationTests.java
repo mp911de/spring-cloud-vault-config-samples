@@ -20,10 +20,12 @@ import java.util.Map;
 
 import example.TestSettings;
 import example.VaultContainers;
-import lombok.extern.slf4j.Slf4j;
+import example.encryption.VaultTransitOperationsIntegrationTest;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.vault.VaultContainer;
@@ -55,9 +57,10 @@ import static org.assertj.core.api.Assertions.*;
  */
 @ContextConfiguration
 @ExtendWith(SpringExtension.class)
-@Slf4j
 @Testcontainers
 public class CubbyholeAuthenticationTests {
+
+	static final Logger log = LoggerFactory.getLogger(CubbyholeAuthenticationTests.class);
 
 	@Container
 	static VaultContainer<?> vaultContainer = VaultContainers.create(it -> {

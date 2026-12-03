@@ -20,11 +20,12 @@ import java.util.Map;
 
 import example.TestSettings;
 import example.VaultContainers;
-import lombok.Data;
-import lombok.extern.slf4j.Slf4j;
+import example.encryption.VaultTransitOperationsIntegrationTest;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.vault.VaultContainer;
@@ -53,9 +54,10 @@ import static org.assertj.core.api.Assertions.*;
  */
 @ContextConfiguration
 @ExtendWith(SpringExtension.class)
-@Slf4j
 @Testcontainers
 public class KeyValueTests {
+
+	static final Logger log = LoggerFactory.getLogger(KeyValueTests.class);
 
 	@Container
 	static VaultContainer<?> vaultContainer = VaultContainers.create(it -> {
@@ -189,13 +191,27 @@ public class KeyValueTests {
 		assertThatThrownBy(callable).isInstanceOf(VaultException.class);
 	}
 
-	@Data
 	static class MySecretData {
 
 		String securityQuestion;
 
 		String answer;
 
+		public String getSecurityQuestion() {
+			return securityQuestion;
+		}
+
+		public void setSecurityQuestion(String securityQuestion) {
+			this.securityQuestion = securityQuestion;
+		}
+
+		public String getAnswer() {
+			return answer;
+		}
+
+		public void setAnswer(String answer) {
+			this.answer = answer;
+		}
 	}
 
 }

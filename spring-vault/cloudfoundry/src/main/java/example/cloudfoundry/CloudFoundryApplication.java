@@ -19,21 +19,8 @@ import example.ExamplesSslConfiguration;
 import io.pivotal.spring.cloud.vault.config.java.VaultConnectorsConfig;
 import io.pivotal.spring.cloud.vault.service.VaultServiceConnectorConfig;
 import io.pivotal.spring.cloud.vault.service.common.VaultServiceInfo;
-import lombok.extern.slf4j.Slf4j;
-
-import org.springframework.cloud.Cloud;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.vault.core.VaultOperations;
-import org.springframework.vault.support.SslConfiguration;
-import org.springframework.vault.support.VaultResponse;
-
-import example.ExamplesSslConfiguration;
-import io.pivotal.spring.cloud.vault.config.java.VaultConnectorsConfig;
-import io.pivotal.spring.cloud.vault.service.VaultServiceConnectorConfig;
-import io.pivotal.spring.cloud.vault.service.common.VaultServiceInfo;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.springframework.cloud.Cloud;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
@@ -58,8 +45,9 @@ import org.springframework.vault.support.VaultResponse;
  * @author Mark Paluch
  * @see CloudFoundryApplicationStarter
  */
-@Slf4j
 public class CloudFoundryApplication {
+
+	static final Logger log = LoggerFactory.getLogger(CloudFoundryApplication.class);
 
 	public static void main(String[] args) {
 

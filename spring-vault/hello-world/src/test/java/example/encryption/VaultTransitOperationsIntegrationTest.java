@@ -20,10 +20,11 @@ import java.nio.charset.StandardCharsets;
 import example.TestSettings;
 import example.VaultContainers;
 import example.helloworld.VaultTestConfiguration;
-import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.vault.VaultContainer;
@@ -46,9 +47,10 @@ import static org.assertj.core.api.Java6Assertions.*;
  */
 @ContextConfiguration
 @ExtendWith(SpringExtension.class)
-@Slf4j
 @Testcontainers
 public class VaultTransitOperationsIntegrationTest {
+
+	static final Logger log = LoggerFactory.getLogger(VaultTransitOperationsIntegrationTest.class);
 
 	@Container
 	static VaultContainer<?> vaultContainer = VaultContainers.create(it -> {

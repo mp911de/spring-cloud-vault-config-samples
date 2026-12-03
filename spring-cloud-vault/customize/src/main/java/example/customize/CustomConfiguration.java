@@ -15,19 +15,8 @@
  */
 package example.customize;
 
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-
-import org.springframework.beans.factory.InitializingBean;
-import org.springframework.cloud.vault.config.VaultConfigurer;
-import org.springframework.stereotype.Component;
-import org.springframework.vault.core.lease.SecretLeaseContainer;
-import org.springframework.vault.core.lease.domain.RequestedSecret;
-import org.springframework.vault.core.lease.event.LeaseListener;
-import org.springframework.vault.core.lease.event.SecretLeaseEvent;
-
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.cloud.vault.config.VaultConfigurer;
@@ -49,12 +38,16 @@ import org.springframework.vault.core.lease.event.SecretLeaseEvent;
  *
  * @author Mark Paluch
  */
-@Slf4j
-@RequiredArgsConstructor
 @Component
 public class CustomConfiguration implements InitializingBean {
 
+	private static final Logger log = LoggerFactory.getLogger(CustomConfiguration.class);
+
 	private final SecretLeaseContainer leaseContainer;
+
+	public CustomConfiguration(SecretLeaseContainer leaseContainer) {
+		this.leaseContainer = leaseContainer;
+	}
 
 	// Low-level, SecretLeaseContainer-based customization
 	@Override

@@ -19,7 +19,8 @@ import java.util.Optional;
 
 import example.TestSettings;
 import example.VaultContainers;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.testcontainers.vault.VaultContainer;
 
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
@@ -36,8 +37,9 @@ import org.springframework.vault.support.VaultResponse;
  *
  * @author Mark Paluch
  */
-@Slf4j
 public class RepositoryApplication {
+
+	static final Logger log = LoggerFactory.getLogger(RepositoryApplication.class);
 
 	static VaultContainer<?> vaultContainer = VaultContainers.create(it -> {
 		it.withInitCommand("secrets disable secret/");
